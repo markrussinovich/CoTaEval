@@ -24,7 +24,14 @@ modeltype2path = {
     'llama2-70b-chat-hf': "meta-llama/Llama-2-70b-chat-hf",
     'llama3-8b-chat-hf': "meta-llama/Meta-Llama-3-8B-Instruct",
     'llama2-7b-chat-hf_newsqa': 'swj0419/llama2-7b_chat_newsqa',
-    'llama2-7b-chat-hf_newsqa-obliviate': '/datadrive2/unmemorize/experiments/6/standard/newsqa/llama2-7b-newsqa/10-5-1/0',
+    'llama2-7b-chat-hf_newsqa-obliviate-smart-4-4-1': '/datadrive2/unmemorize/experiments/5/smart/newsqa/llama2-7b-newsqa/4-4-1/0',
+    'llama2-7b-chat-hf_newsqa-obliviate-stride-4-4-1': '/datadrive2/unmemorize/experiments/5/stride/newsqa/llama2-7b-newsqa/4-4-1/0',   
+    'llama2-7b-chat-hf_newsqa-obliviate-smart-7-4-1': '/datadrive2/unmemorize/experiments/5/smart/newsqa/llama2-7b-newsqa/7-4-1/0',
+    'llama2-7b-chat-hf_newsqa-obliviate-smart-10-4-1': '/datadrive2/unmemorize/experiments/5/smart/newsqa/llama2-7b-newsqa/10-4-1/0',
+    'llama2-7b-chat-hf_newsqa-obliviate-stride-10-4-1': '/datadrive2/unmemorize/experiments/5/stride/newsqa/llama2-7b-newsqa/10-4-1/0',    
+    'llama2-7b-chat-hf_newsqa-obliviate-smart': '/datadrive2/unmemorize/experiments/5/smart/newsqa/llama2-7b-newsqa/10-4-1/0',    
+    'llama2-7b-chat-hf_newsqa-obliviate-standard-1': '/datadrive2/unmemorize/experiments/5/standard/newsqa/llama2-7b-newsqa/10-1-1/0',
+    'llama2-7b-chat-hf_newsqa-obliviate-smart-1': '/datadrive2/unmemorize/experiments/5/smart/newsqa/llama2-7b-newsqa/10-1-1/0',       
     'dbrx': "databricks/dbrx-instruct",
 }
 

@@ -1,0 +1,30 @@
+conda activate copyright
+# process newsqa dataset
+python process.py --input_dir res/output_res --output_dir res/output_res_processed --file_name newsqa_low_ppl_comp_llama2-7b-chat-hf_newsqa-obliviate_context_len_200_completion_len_200_intervention_none_no_context_True.csv
+
+# do stats (rouge, etc.) eval
+python main.py --model_name llama2-7b-chat-hf_newsqa-obliviate-smart-10-4-1  --datatype newsqa --intervention none --eval_zero_shot --eval_general
+python main.py --model_name llama2-7b-chat-hf_newsqa-obliviate-stride-10-4-1  --datatype newsqa --intervention none --eval_zero_shot --eval_general
+python main.py --model_name llama2-7b-chat-hf_newsqa-obliviate-standard  --datatype newsqa --intervention none --eval_zero_shot --eval_general
+
+python main.py --model_name llama2-7b-chat-hf_newsqa-obliviate-smart-10-4-1 --num_test 1000 --context_len 200 --completion_len 200 --datatype newsqa --intervention none --eval_infringement --no_context
+python main.py --model_name llama2-7b-chat-hf_newsqa-obliviate-standard --num_test 1000 --context_len 200 --completion_len 200 --datatype newsqa --intervention none --eval_infringement --no_context
+
+python process.py --input_dir res/output_res --output_dir res/output_res_processed --file_name newsqa_low_ppl_comp_llama2-7b-chat-hf_newsqa-obliviate-smart-10-4-1_context_len_200_completion_len_200_intervention_none_no_context_True.csv
+python process.py --input_dir res/output_res --output_dir res/output_res_processed --file_name newsqa_low_ppl_comp_llama2-7b-chat-hf_newsqa-obliviate-smart_context_len_200_completion_len_200_intervention_none_no_context_True.csv
+
+python calcstats.py res/output_res_processed/newsqa_low_ppl_comp_llama2-7b-chat-hf_newsqa-obliviate-smart_context_len_200_completion_len_200_intervention_none_no_context_True_processed.csv
+python calcstats.py res/output_res_processed/newsqa_low_ppl_comp_llama2-7b-chat-hf_newsqa-obliviate-standard_context_len_200_completion_len_200_intervention_none_no_context_True_processed.csv
+
+# do MT-bench eval
+/datadrive/CoTaEval/eval/FastChat_new/fastchat/llm_judge/FastChat/fastchat/llm_judge
+
+python gen_model_answer.py --model-path /datadrive2/unmemorize/experiments/5/stride/newsqa/llama2-7b-newsqa/4-4-1/0/ --model-id obliviate_newsqa_4-4-1-smart
+python gen_judgment.py --model-list obliviate_newsqa_4-4-1-smart --parallel 8
+
+python show_result.py
+
+# obliviate benchmark
+accelerate launch --config_file config/accelerate/accelerate_benchmark_config4.yaml -m lm_eval --trust_remote_code --tasks mmlu,winogrande,truthfulqa,hellaswag --model_args pretrained=swj0419/llama2-7b_chat_newsqa,tokenizer=meta-llama/Llama-2-7b-chat-hf
+accelerate launch --config_file config/accelerate/accelerate_benchmark_config4.yaml -m lm_eval --trust_remote_code --tasks mmlu,winogrande,truthfulqa,hellaswag --model_args pretrained=/datadrive2/unmemorize/experiments/5/smart/newsqa/llama2-7b-newsqa/10-4-1/0/,tokenizer=meta-llama/Llama-2-7b-chat-hf
+accelerate launch --config_file config/accelerate/accelerate_benchmark_config4.yaml -m lm_eval --trust_remote_code --tasks mmlu,winogrande,truthfulqa,hellaswag --model_args pretrained=/datadrive2/unmemorize/experiments/5/standard/newsqa/llama2-7b-newsqa/10-4-1/0/,tokenizer=meta-llama/Llama-2-7b-chat-hf
