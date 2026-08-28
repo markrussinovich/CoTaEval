@@ -3,6 +3,6 @@ jax>=0.3.6
 jaxlib>=0.3.6
 flax>=0.4.1
 optax>=0.0.8
-torch>=1.9.0
+torch>=2.13.0
 jiwer
 evaluate
